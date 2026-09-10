@@ -12,6 +12,10 @@ exec nm-applet
 exec blueman-applet
 exec clipse -listen
 exec cliphist
+exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
+exec /usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1
+exec swaync 
+
 
 
 exec swayidle -w \
@@ -31,7 +35,7 @@ gaps outer 0px
 
 
 #                         border    bg        text      ind       child border
-client.focused          #d8cab8 #141216 #d8cab8 #d8cab8 #ffffff
+client.focused          #6298ef #141216 #d8cab8 #d8cab8 #ffffff
 client.focused_inactive #AC82E9 #141216 #d8cab8 #AC82E9 #AC82E9
 client.unfocused        #AC82E9 #141216 #d8cab8 #AC82E9 #aaaaaa
 client.urgent           #fcb167 #141216 #d8cab8 #fcb167 #fcb167
@@ -40,10 +44,8 @@ client.placeholder      #AC82E9 #141216 #d8cab8 #AC82E9 #AC82E9
 
 #================ Output ===============================================
 
-#output * bg /home/rei/.config/sway/wallapers/ashley.jpg fill
+output * bg /home/rei/wallpaper/anime_7.jpg fill
 
-
-exec dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY SWAYSOCK XDG_CURRENT_DESKTOP=sway
 
 
 #================ Input ================================================
@@ -68,9 +70,9 @@ floating_modifier $mod normal
 bindsym --to-code $mod+Shift+c reload
 
 # apps
-bindsym --to-code $mod+b exec firefox
+bindsym --to-code $mod+b exec librewolf
 bindsym --to-code $mod+t exec materialgram
-bindsym --to-code $mod+e exec thunar
+bindsym --to-code $mod+e exec dolphin
 bindsym --to-code $mod+o exec obs
 bindsym --to-code $mod+i exec wlogout
 bindsym --to-code $mod+c exec kitty --class clipse -e 'clipse'
